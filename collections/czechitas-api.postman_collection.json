@@ -1,0 +1,845 @@
+{
+  "info": {
+    "_postman_id": "9eaf19f2-abb7-5d80-896d-991dc588fca2",
+    "name": "Czechitas API",
+    "description": "Testy veřejného výukového API https://czechitas-api.vercel.app. Spouštění: npm test.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Math",
+      "description": "GET /math/add sečte dvě čísla z query parametrů.",
+      "item": [
+        {
+          "name": "Add two positive numbers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Result is 7\", () => {",
+                  "    pm.expect(pm.response.json().result).to.eql(7);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add?a=3&b=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "3"
+                },
+                {
+                  "key": "b",
+                  "value": "4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add two negative numbers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Result is -7\", () => {",
+                  "    pm.expect(pm.response.json().result).to.eql(-7);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add?a=-3&b=-4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "-3"
+                },
+                {
+                  "key": "b",
+                  "value": "-4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add positive and negative number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Result is -1\", () => {",
+                  "    pm.expect(pm.response.json().result).to.eql(-1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add?a=3&b=-4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "3"
+                },
+                {
+                  "key": "b",
+                  "value": "-4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add zeros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Result is 0\", () => {",
+                  "    pm.expect(pm.response.json().result).to.eql(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add?a=0&b=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "0"
+                },
+                {
+                  "key": "b",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add decimal numbers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Result is 8\", () => {",
+                  "    pm.expect(pm.response.json().result).to.eql(8);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add?a=3.15&b=4.85",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "3.15"
+                },
+                {
+                  "key": "b",
+                  "value": "4.85"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add number in scientific notation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Result is 1001\", () => {",
+                  "    pm.expect(pm.response.json().result).to.eql(1001);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add?a=1e3&b=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "1e3"
+                },
+                {
+                  "key": "b",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Missing parameter b",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Error message explains the problem\", () => {",
+                  "    pm.expect(pm.response.json().error).to.eql(\"Both \\\"a\\\" and \\\"b\\\" query parameters are required.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add?a=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "No parameters",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Error message explains the problem\", () => {",
+                  "    pm.expect(pm.response.json().error).to.eql(\"Both \\\"a\\\" and \\\"b\\\" query parameters are required.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Non-numeric parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Error message explains the problem\", () => {",
+                  "    pm.expect(pm.response.json().error).to.eql(\"Both a and b should be numbers.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/math/add?a=3&b=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "math",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "3"
+                },
+                {
+                  "key": "b",
+                  "value": "abc"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quotes",
+      "description": "Hlášky o kvalitě: /czechitas/hlasky.",
+      "item": [
+        {
+          "name": "All quotes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "    type: \"object\",",
+                  "    required: [\"result\"],",
+                  "    properties: {",
+                  "        result: {",
+                  "            type: \"array\",",
+                  "            minItems: 1,",
+                  "            items: {",
+                  "                type: \"object\",",
+                  "                required: [\"id\", \"quote\"],",
+                  "                properties: {",
+                  "                    id: { type: \"integer\", minimum: 1 },",
+                  "                    quote: { type: \"string\", minLength: 1 }",
+                  "                }",
+                  "            }",
+                  "        }",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Body matches the JSON schema\", () => pm.response.to.have.jsonSchema(schema));",
+                  "",
+                  "const quotes = pm.response.json().result;",
+                  "pm.test(\"Quote IDs are unique\", () => {",
+                  "    const ids = quotes.map(q => q.id);",
+                  "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+                  "});",
+                  "",
+                  "// Další requesty ověřují odpovědi proti tomuto seznamu.",
+                  "pm.collectionVariables.set(\"allQuotes\", JSON.stringify(quotes.map(q => q.quote)));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/hlasky/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "hlasky",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Random quote",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Random quote is one of all quotes\", () => {",
+                  "    const all = JSON.parse(pm.collectionVariables.get(\"allQuotes\"));",
+                  "    pm.expect(all).to.include(pm.response.json().result);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/hlasky/random",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "hlasky",
+                "random"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Quote with non-numeric ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Error asks for a number\", () => {",
+                  "    pm.expect(pm.response.json().error).to.eql(\"You should use number to pick\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/hlasky/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "hlasky",
+                "abc"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Quote with negative ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Error says the ID is out of range\", () => {",
+                  "    pm.expect(pm.response.json().error).to.eql(\"Your ID is too high or too low\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/hlasky/-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "hlasky",
+                "-1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lecturers",
+      "description": "Lektoři: /czechitas/lektori.",
+      "item": [
+        {
+          "name": "All lecturers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const lecturer = {",
+                  "    type: \"object\",",
+                  "    required: [\"id\", \"firstName\", \"lastName\", \"lectures\"],",
+                  "    properties: {",
+                  "        id: { type: \"integer\", minimum: 0 },",
+                  "        firstName: { type: \"string\", minLength: 1 },",
+                  "        lastName: { type: \"string\", minLength: 1 },",
+                  "        lectures: { type: \"array\", items: { type: \"string\" } }",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Every lecturer matches the JSON schema\", () => {",
+                  "    pm.response.to.have.jsonSchema({ type: \"object\", required: [\"result\"],",
+                  "        properties: { result: { type: \"array\", minItems: 1, items: lecturer } } });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/lektori/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "lektori",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lecturer by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const lecturer = {",
+                  "    type: \"object\",",
+                  "    required: [\"id\", \"firstName\", \"lastName\", \"lectures\"],",
+                  "    properties: {",
+                  "        id: { type: \"integer\", minimum: 0 },",
+                  "        firstName: { type: \"string\", minLength: 1 },",
+                  "        lastName: { type: \"string\", minLength: 1 },",
+                  "        lectures: { type: \"array\", items: { type: \"string\" } }",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Lecturer matches the JSON schema\", () => {",
+                  "    pm.response.to.have.jsonSchema({ type: \"object\", required: [\"result\"], properties: { result: lecturer } });",
+                  "});",
+                  "pm.test(\"Returned lecturer has the requested ID\", () => {",
+                  "    pm.expect(pm.response.json().result.id).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/lektori/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "lektori",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unknown lecturer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Error mentions the requested ID\", () => {",
+                  "    pm.expect(pm.response.json().error).to.include(\"999\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/lektori/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "lektori",
+                "999"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Known bugs",
+      "description": "Testy chování, které je podle mě chybné. Popis v BUGS.md. Dokud chyby nejsou opravené, tyto testy selhávají, proto je CI spouští zvlášť.",
+      "item": [
+        {
+          "name": "BUG-1 Quote by ID returns the next quote",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.variables.replaceIn(\"{{baseUrl}}/czechitas/hlasky/all\"), (err, res) => {",
+                  "    pm.collectionVariables.set(\"allQuotesWithIds\", JSON.stringify(res.json().result));",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET /hlasky/1 returns the quote with id 1\", () => {",
+                  "    const all = JSON.parse(pm.collectionVariables.get(\"allQuotesWithIds\"));",
+                  "    const expected = all.find(q => q.id === 1).quote;",
+                  "    pm.expect(pm.response.json().result).to.eql(expected);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/hlasky/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "hlasky",
+                "1"
+              ]
+            },
+            "description": "Viz BUGS.md, BUG-1."
+          }
+        },
+        {
+          "name": "BUG-2 Last quote is unreachable",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON, not an HTML error page\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/hlasky/25",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "hlasky",
+                "25"
+              ]
+            },
+            "description": "Viz BUGS.md, BUG-2."
+          }
+        },
+        {
+          "name": "BUG-3 Creating a quote fails with 500",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is not a server error\", () => {",
+                  "    pm.expect(pm.response.code).to.be.below(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/hlasky/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "hlasky",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote\": \"Testing shows the presence, not the absence of bugs. — Edsger W. Dijkstra\"\n}"
+            },
+            "description": "Viz BUGS.md, BUG-3."
+          }
+        },
+        {
+          "name": "BUG-4 Lecturer IDs are not unique",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Lecturer IDs are unique\", () => {",
+                  "    const ids = pm.response.json().result.map(l => l.id);",
+                  "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/czechitas/lektori/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "czechitas",
+                "lektori",
+                "all"
+              ]
+            },
+            "description": "Viz BUGS.md, BUG-4."
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Response time is under 3 s\", () => {",
+          "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "allQuotes",
+      "value": "[]"
+    },
+    {
+      "key": "allQuotesWithIds",
+      "value": "[]"
+    }
+  ]
+}

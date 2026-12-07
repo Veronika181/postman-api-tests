@@ -1,0 +1,15 @@
+{
+  "name": "postman-api-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postman + Newman API tests for the Czechitas practice API",
+  "scripts": {
+    "test": "newman run collections/czechitas-api.postman_collection.json -e environments/czechitas.postman_environment.json --folder Math --folder Quotes --folder Lecturers -r cli,htmlextra,junit --reporter-htmlextra-export reports/index.html --reporter-htmlextra-title \"Czechitas API – regression\" --reporter-junit-export reports/junit/regression.xml",
+    "test:data": "newman run collections/czechitas-api-data-driven.postman_collection.json -e environments/czechitas.postman_environment.json -d data/add-cases.csv -r cli,htmlextra,junit --reporter-htmlextra-export reports/data-driven.html --reporter-htmlextra-title \"Czechitas API – data-driven\" --reporter-junit-export reports/junit/data-driven.xml",
+    "test:bugs": "newman run collections/czechitas-api.postman_collection.json -e environments/czechitas.postman_environment.json --folder \"Known bugs\" -r cli,htmlextra --reporter-htmlextra-export reports/known-bugs.html --reporter-htmlextra-title \"Czechitas API – known bugs (expected to fail)\""
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

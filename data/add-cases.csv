@@ -1,0 +1,11 @@
+case,a,b,expected,status
+positive numbers,3,4,7,200
+negative numbers,-3,-4,-7,200
+mixed signs,3,-4,-1,200
+zeros,0,0,0,200
+decimals,3.15,4.85,8,200
+large numbers,1000000,2500000,3500000,200
+scientific notation,1e3,1,1001,200
+non-numeric a,abc,3,,400
+non-numeric b,3,xyz,,400
+empty b,3,,,400

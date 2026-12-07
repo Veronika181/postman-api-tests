@@ -1,0 +1,70 @@
+name: API tests (Newman)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+  schedule:
+    # Každé pondělí v 6:00 UTC: upozorní, když se API změní.
+    - cron: '0 6 * * 1'
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Regression suite
+        run: npm test
+
+      - name: Data-driven suite
+        if: ${{ !cancelled() }}
+        run: npm run test:data
+
+      # Tyto testy popisují správné chování a selhávají, dokud chyby v API nejsou opravené.
+      - name: Known bugs (expected to fail)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npm run test:bugs
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: newman-reports
+          path: reports/
+          retention-days: 14
+
+      - name: Upload reports for GitHub Pages
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: reports
+
+  publish-report:
+    needs: test
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
